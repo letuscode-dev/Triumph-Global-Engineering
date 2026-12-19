@@ -252,7 +252,10 @@ export async function deleteContent(
 ): Promise<{ ok: boolean; error?: string }> {
   const supabase = createAdminClient();
   if (supabase) {
-    const { error } = await supabase.from(TABLE[type]).delete().eq(conflictTarget(type), id);
+    const { error } = await supabase
+      .from(TABLE[type])
+      .delete()
+      .eq(conflictTarget(type), id);
     if (error) return { ok: false, error: error.message };
     return { ok: true };
   }

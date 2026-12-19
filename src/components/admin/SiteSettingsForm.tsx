@@ -21,7 +21,9 @@ export function SiteSettingsForm({ initial }: { initial: SiteConfig }) {
     hours: initial.hours.map((h) => `${h.day}|${h.time}`).join("\n"),
   });
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+  const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(
+    null
+  );
 
   function setField(key: keyof typeof form, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -77,7 +79,10 @@ export function SiteSettingsForm({ initial }: { initial: SiteConfig }) {
         setMessage({ type: "err", text: data.error ?? "Could not save settings." });
         return;
       }
-      setMessage({ type: "ok", text: "Company information saved. Public pages will update shortly." });
+      setMessage({
+        type: "ok",
+        text: "Company information saved. Public pages will update shortly.",
+      });
     } catch {
       setMessage({ type: "err", text: "Could not save settings." });
     } finally {

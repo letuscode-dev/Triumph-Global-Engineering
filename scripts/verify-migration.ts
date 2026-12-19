@@ -19,7 +19,10 @@ const publicClient = createClient(url, anon, { auth: { persistSession: false } }
 async function main() {
   console.log("Checking Supabase migration state...\n");
 
-  const { error: settingsError } = await admin.from("site_settings").select("id").limit(1);
+  const { error: settingsError } = await admin
+    .from("site_settings")
+    .select("id")
+    .limit(1);
   const siteSettingsOk = !settingsError;
   console.log(
     `${siteSettingsOk ? "✓" : "✗"} site_settings table — ${
@@ -27,7 +30,10 @@ async function main() {
     }`
   );
 
-  const { error: updatedAtError } = await admin.from("services").select("updated_at").limit(1);
+  const { error: updatedAtError } = await admin
+    .from("services")
+    .select("updated_at")
+    .limit(1);
   const updatedAtOk = !updatedAtError;
   console.log(
     `${updatedAtOk ? "✓" : "✗"} services.updated_at — ${
@@ -49,7 +55,9 @@ async function main() {
   );
 
   const allOk = siteSettingsOk && updatedAtOk && anonInsertBlocked;
-  console.log(allOk ? "\nMigration looks applied." : "\nMigration NOT fully applied yet.");
+  console.log(
+    allOk ? "\nMigration looks applied." : "\nMigration NOT fully applied yet."
+  );
   process.exit(allOk ? 0 : 1);
 }
 

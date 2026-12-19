@@ -59,10 +59,16 @@ export async function POST(request: Request) {
     );
   }
   if (kind === "image" && !isImage) {
-    return NextResponse.json({ error: "File content does not match an image." }, { status: 415 });
+    return NextResponse.json(
+      { error: "File content does not match an image." },
+      { status: 415 }
+    );
   }
   if (kind === "video" && !isVideo) {
-    return NextResponse.json({ error: "File content does not match a video." }, { status: 415 });
+    return NextResponse.json(
+      { error: "File content does not match a video." },
+      { status: 415 }
+    );
   }
 
   const { error } = await supabase.storage.from(BUCKET).upload(path, buffer, {

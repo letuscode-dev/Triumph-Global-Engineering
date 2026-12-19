@@ -127,7 +127,9 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span>Borehole Drilling · Irrigation · Solar · Water Solutions — Zimbabwe</span>
+            <span>
+              Borehole Drilling · Irrigation · Solar · Water Solutions — Zimbabwe
+            </span>
             <Link href="/privacy" className="text-slate-400 hover:text-leaf-400">
               Privacy Policy
             </Link>

@@ -58,13 +58,14 @@ export default async function AnalyticsPage() {
         <h2 className="font-display text-lg font-bold text-slate-900">Website traffic</h2>
         {gaId ? (
           <p className="mt-2 text-sm text-slate-600">
-            Google Analytics is connected ({gaId}). View live traffic, acquisition, and engagement
-            in your GA4 dashboard.
+            Google Analytics is connected ({gaId}). View live traffic, acquisition, and
+            engagement in your GA4 dashboard.
           </p>
         ) : (
           <p className="mt-2 text-sm text-slate-600">
-            Set <code className="font-mono text-xs">NEXT_PUBLIC_GA_MEASUREMENT_ID</code> in your
-            environment to enable cookie-consent-gated analytics on the public site.
+            Set <code className="font-mono text-xs">NEXT_PUBLIC_GA_MEASUREMENT_ID</code>{" "}
+            in your environment to enable cookie-consent-gated analytics on the public
+            site.
           </p>
         )}
         <a
@@ -98,7 +99,9 @@ export default async function AnalyticsPage() {
               </div>
             ))}
             {serviceCounts.every((s) => s.count === 0) && (
-              <p className="text-sm text-slate-500">No leads with a service selected yet.</p>
+              <p className="text-sm text-slate-500">
+                No leads with a service selected yet.
+              </p>
             )}
           </div>
         </div>

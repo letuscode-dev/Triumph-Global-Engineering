@@ -64,7 +64,10 @@ export function Analytics({ gaId }: { gaId?: string }) {
           <p className="text-sm text-slate-600">
             We use cookies to understand how visitors use our site and improve your
             experience. See our{" "}
-            <a href="/privacy" className="font-medium text-brand-600 underline hover:text-brand-700">
+            <a
+              href="/privacy"
+              className="font-medium text-brand-600 underline hover:text-brand-700"
+            >
               Privacy Policy
             </a>
             . You can accept or decline analytics cookies.

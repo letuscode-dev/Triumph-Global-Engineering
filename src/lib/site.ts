@@ -78,7 +78,10 @@ export function whatsappLink(message?: string, number: string = DEFAULT_SITE.wha
 }
 
 /** Opens WhatsApp in the browser — better on desktop (no "Pick an app" prompt). */
-export function whatsappWebLink(message?: string, number: string = DEFAULT_SITE.whatsapp) {
+export function whatsappWebLink(
+  message?: string,
+  number: string = DEFAULT_SITE.whatsapp
+) {
   const params = new URLSearchParams({ phone: number.replace(/\D/g, "") });
   if (message) params.set("text", message);
   return `https://web.whatsapp.com/send?${params}`;

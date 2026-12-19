@@ -1,8 +1,4 @@
-import {
-  CheckCircle2,
-  Shield,
-  XCircle,
-} from "lucide-react";
+import { CheckCircle2, Shield, XCircle } from "lucide-react";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isUploadConfigured } from "@/lib/upload";
 import { hasCustomAdminPassword } from "@/lib/admin-credentials";
@@ -63,11 +59,13 @@ export default async function SettingsPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="card p-6">
-          <h2 className="font-display text-lg font-bold text-slate-900">Admin password</h2>
+          <h2 className="font-display text-lg font-bold text-slate-900">
+            Admin password
+          </h2>
           <p className="mt-1 text-xs text-slate-500">
             Password precedence: (1) hash saved in Supabase Storage, (2){" "}
-            <code className="font-mono">ADMIN_PASSWORD</code> env var, (3) dev default only in
-            local mode.
+            <code className="font-mono">ADMIN_PASSWORD</code> env var, (3) dev default
+            only in local mode.
           </p>
           <div className="mt-3 rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-600">
             <Shield className="mb-1 inline h-4 w-4 text-brand-600" />{" "}
@@ -83,17 +81,20 @@ export default async function SettingsPage() {
             </div>
           ) : (
             <p className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
-              Add Supabase keys to <code className="font-mono">.env.local</code>, restart the
-              server, then return here to change your password.
+              Add Supabase keys to <code className="font-mono">.env.local</code>, restart
+              the server, then return here to change your password.
             </p>
           )}
         </div>
 
         <div className="card p-6">
-          <h2 className="font-display text-lg font-bold text-slate-900">Session security</h2>
+          <h2 className="font-display text-lg font-bold text-slate-900">
+            Session security
+          </h2>
           <p className="mt-1 text-xs text-slate-500">
-            Production requires a random <code className="font-mono">ADMIN_SESSION_TOKEN</code> to
-            sign admin cookies (12-hour sessions).
+            Production requires a random{" "}
+            <code className="font-mono">ADMIN_SESSION_TOKEN</code> to sign admin cookies
+            (12-hour sessions).
           </p>
           <StatusRow
             label="ADMIN_SESSION_TOKEN"
@@ -119,7 +120,9 @@ export default async function SettingsPage() {
         </div>
 
         <div className="card p-6 lg:col-span-2">
-          <h2 className="font-display text-lg font-bold text-slate-900">Company information</h2>
+          <h2 className="font-display text-lg font-bold text-slate-900">
+            Company information
+          </h2>
           <p className="mt-1 text-xs text-slate-500">
             Shown in the header, footer, contact page, and JSON-LD. No redeploy required.
           </p>
@@ -127,7 +130,9 @@ export default async function SettingsPage() {
         </div>
 
         <div className="card p-6">
-          <h2 className="font-display text-lg font-bold text-slate-900">Lead email alerts</h2>
+          <h2 className="font-display text-lg font-bold text-slate-900">
+            Lead email alerts
+          </h2>
           <p className="mt-1 text-xs text-slate-500">
             Get an email when someone submits a quote or contact form (via Resend).
           </p>

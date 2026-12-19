@@ -21,7 +21,9 @@ if (!url || !key) {
   process.exit(1);
 }
 if (!newPassword || newPassword.length < 8) {
-  console.error("Usage: npx tsx --env-file=.env.local scripts/reset-admin-password.ts \"NewPassword8+\"");
+  console.error(
+    'Usage: npx tsx --env-file=.env.local scripts/reset-admin-password.ts "NewPassword8+"'
+  );
   process.exit(1);
 }
 
@@ -86,7 +88,9 @@ async function main() {
 
   console.log("Admin password reset in Supabase Storage.");
   console.log("Sign in at /admin with the password you just set.");
-  console.log("Update Vercel ADMIN_PASSWORD to match, then change it in Admin → Settings.");
+  console.log(
+    "Update Vercel ADMIN_PASSWORD to match, then change it in Admin → Settings."
+  );
 }
 
 main();

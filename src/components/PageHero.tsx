@@ -15,7 +15,10 @@ export function PageHero({
       <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px)] [background-size:24px_24px]" />
       <div className="container-page relative py-14 sm:py-20">
         {breadcrumb && (
-          <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-sm text-brand-100">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-4 flex items-center gap-1.5 text-sm text-brand-100"
+          >
             <Link href="/" className="hover:text-white">
               Home
             </Link>

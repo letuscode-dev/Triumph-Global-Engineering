@@ -33,7 +33,7 @@ export function FloatingActions() {
         className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-green-600/30 transition-transform hover:scale-110 motion-safe:animate-float"
       >
         <MessageCircle className="h-7 w-7" fill="currentColor" />
-        <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-[#25D366] opacity-20" />
+        <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-20 motion-safe:animate-ping" />
       </a>
 
       <PhoneLink

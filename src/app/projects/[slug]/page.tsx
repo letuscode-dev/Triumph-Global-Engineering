@@ -13,9 +13,7 @@ import { CTASection } from "@/components/CTASection";
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  return (await getProjects())
-    .filter((p) => p.slug)
-    .map((p) => ({ slug: p.slug! }));
+  return (await getProjects()).filter((p) => p.slug).map((p) => ({ slug: p.slug! }));
 }
 
 export async function generateMetadata({
@@ -63,10 +61,7 @@ export default async function ProjectDetailPage({
       <PageHero
         title={project.title}
         subtitle={project.serviceType}
-        breadcrumb={[
-          { label: "Projects", href: "/projects" },
-          { label: project.title },
-        ]}
+        breadcrumb={[{ label: "Projects", href: "/projects" }, { label: project.title }]}
       />
 
       <section className="section">
@@ -91,7 +86,9 @@ export default async function ProjectDetailPage({
             </div>
 
             <div>
-              <h2 className="font-display text-2xl font-bold text-slate-900">Project overview</h2>
+              <h2 className="font-display text-2xl font-bold text-slate-900">
+                Project overview
+              </h2>
               <p className="mt-4 leading-relaxed text-slate-600">{project.description}</p>
               <dl className="mt-6 space-y-3 text-sm">
                 <div className="flex items-center gap-2 text-slate-700">
@@ -115,7 +112,9 @@ export default async function ProjectDetailPage({
 
           {project.beforeImage && project.afterImage && (
             <div className="mt-14">
-              <h2 className="font-display text-xl font-bold text-slate-900">Before &amp; after</h2>
+              <h2 className="font-display text-xl font-bold text-slate-900">
+                Before &amp; after
+              </h2>
               <div className="mt-6 max-w-3xl">
                 <BeforeAfter before={project.beforeImage} after={project.afterImage} />
               </div>
@@ -127,7 +126,10 @@ export default async function ProjectDetailPage({
               <h2 className="font-display text-xl font-bold text-slate-900">Gallery</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {project.images.map((src) => (
-                  <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                  <div
+                    key={src}
+                    className="relative aspect-[4/3] overflow-hidden rounded-xl"
+                  >
                     <Image
                       src={src}
                       alt={project.title}

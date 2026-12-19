@@ -52,7 +52,10 @@ export async function DELETE(request: Request) {
   }
   const result = await deleteContent(type, id);
   if (!result.ok) {
-    return NextResponse.json({ error: result.error ?? "Delete failed." }, { status: 500 });
+    return NextResponse.json(
+      { error: result.error ?? "Delete failed." },
+      { status: 500 }
+    );
   }
   revalidateFor(type);
   return NextResponse.json({ ok: true });

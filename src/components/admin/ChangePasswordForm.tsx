@@ -99,10 +99,16 @@ export function ChangePasswordForm() {
         <p className="rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>
       )}
       {success && (
-        <p className="rounded-lg bg-leaf-50 px-4 py-2.5 text-sm text-leaf-800">{success}</p>
+        <p className="rounded-lg bg-leaf-50 px-4 py-2.5 text-sm text-leaf-800">
+          {success}
+        </p>
       )}
 
-      <button type="submit" disabled={loading} className="btn-primary disabled:opacity-70">
+      <button
+        type="submit"
+        disabled={loading}
+        className="btn-primary disabled:opacity-70"
+      >
         {loading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" /> Saving…

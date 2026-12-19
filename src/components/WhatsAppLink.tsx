@@ -13,9 +13,7 @@ type Props = {
 /** wa.me on mobile; web.whatsapp.com on desktop to avoid OS app-picker dialogs. */
 export function WhatsAppLink({ message, number, className, children }: Props) {
   const mobile = useIsMobile();
-  const href = mobile
-    ? whatsappLink(message, number)
-    : whatsappWebLink(message, number);
+  const href = mobile ? whatsappLink(message, number) : whatsappWebLink(message, number);
 
   return (
     <a

@@ -28,7 +28,9 @@ export function EmailSettingsPanel({
         return;
       }
       setIsError(false);
-      setMessage(`Test email sent to ${notifyEmail}. Check your inbox (and spam folder).`);
+      setMessage(
+        `Test email sent to ${notifyEmail}. Check your inbox (and spam folder).`
+      );
     } catch {
       setIsError(true);
       setMessage("Network error. Please try again.");
@@ -70,13 +72,21 @@ export function EmailSettingsPanel({
             </li>
             <li>
               Create an API key and add{" "}
-              <code className="rounded bg-white/60 px-1 font-mono text-xs">RESEND_API_KEY</code> to{" "}
-              <code className="rounded bg-white/60 px-1 font-mono text-xs">.env.local</code>.
+              <code className="rounded bg-white/60 px-1 font-mono text-xs">
+                RESEND_API_KEY
+              </code>{" "}
+              to{" "}
+              <code className="rounded bg-white/60 px-1 font-mono text-xs">
+                .env.local
+              </code>
+              .
             </li>
             <li>
               Set{" "}
-              <code className="rounded bg-white/60 px-1 font-mono text-xs">RESEND_FROM</code> to a
-              verified sender (or use Resend&apos;s test sender while developing).
+              <code className="rounded bg-white/60 px-1 font-mono text-xs">
+                RESEND_FROM
+              </code>{" "}
+              to a verified sender (or use Resend&apos;s test sender while developing).
             </li>
             <li>Restart the dev server, then click &quot;Send test email&quot; below.</li>
           </ol>

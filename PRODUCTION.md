@@ -11,14 +11,14 @@ in your hosting provider’s environment settings.
 
 ## Current integration status (local dev)
 
-| Integration        | Status   | Notes                                      |
-| ------------------ | -------- | ------------------------------------------ |
-| Supabase           | Configured | Database, CMS content, leads, storage      |
-| Media uploads      | Configured | Supabase Storage (`media` bucket)          |
-| Google Analytics   | Configured | ID `G-FYMXDJ721F`, consent-gated           |
-| Cloudinary         | Not used | Supabase Storage handles all uploads       |
-| Lead email (Resend)| Configured | Notifications to `LEADS_NOTIFY_EMAIL`      |
-| Rate limit (Upstash)| Not set | Recommended for production — see §7        |
+| Integration          | Status     | Notes                                 |
+| -------------------- | ---------- | ------------------------------------- |
+| Supabase             | Configured | Database, CMS content, leads, storage |
+| Media uploads        | Configured | Supabase Storage (`media` bucket)     |
+| Google Analytics     | Configured | ID `G-FYMXDJ721F`, consent-gated      |
+| Cloudinary           | Not used   | Supabase Storage handles all uploads  |
+| Lead email (Resend)  | Configured | Notifications to `LEADS_NOTIFY_EMAIL` |
+| Rate limit (Upstash) | Not set    | Recommended for production — see §7   |
 
 ---
 
@@ -54,23 +54,23 @@ Copy every variable from your local `.env.local` into the host’s **Environment
 Variables** panel (e.g. Vercel → Project → Settings → Environment Variables).
 Use **Production** (and optionally Preview) scope.
 
-| Variable | Required | Purpose |
-| -------- | -------- | ------- |
-| `NEXT_PUBLIC_SITE_URL` | **Yes** | Canonical URL, e.g. `https://www.triumphglobal.co.zw` |
-| `NEXT_PUBLIC_SUPABASE_URL` | **Yes** | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | **Yes** | Supabase publishable (anon) key |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | Server-only; uploads, CMS writes, leads |
-| `ADMIN_PASSWORD` | **Yes** | Admin login — **must not stay `triumph-admin`** |
-| `ADMIN_SESSION_TOKEN` | **Yes** | Long random string for signed session cookies |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Recommended | `G-FYMXDJ721F` |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Recommended | e.g. `263779651626` |
-| `LEADS_NOTIFY_EMAIL` | Recommended | Where new leads are emailed |
-| `RESEND_API_KEY` | Optional | Email delivery (§6) |
-| `RESEND_FROM` | Optional | Verified sender in Resend |
-| `UPSTASH_REDIS_REST_URL` | Optional | Multi-instance rate limiting (§7) |
-| `UPSTASH_REDIS_REST_TOKEN` | Optional | Paired with Upstash URL |
-| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED` | Optional | Contact page map iframe URL |
-| `NEXT_PUBLIC_CLOUDINARY_*` | Not used | Leave empty — media uses Supabase Storage |
+| Variable                        | Required    | Purpose                                               |
+| ------------------------------- | ----------- | ----------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`          | **Yes**     | Canonical URL, e.g. `https://www.triumphglobal.co.zw` |
+| `NEXT_PUBLIC_SUPABASE_URL`      | **Yes**     | Supabase project URL                                  |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | **Yes**     | Supabase publishable (anon) key                       |
+| `SUPABASE_SERVICE_ROLE_KEY`     | **Yes**     | Server-only; uploads, CMS writes, leads               |
+| `ADMIN_PASSWORD`                | **Yes**     | Admin login — **must not stay `triumph-admin`**       |
+| `ADMIN_SESSION_TOKEN`           | **Yes**     | Long random string for signed session cookies         |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Recommended | `G-FYMXDJ721F`                                        |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`   | Recommended | e.g. `263779651626`                                   |
+| `LEADS_NOTIFY_EMAIL`            | Recommended | Where new leads are emailed                           |
+| `RESEND_API_KEY`                | Optional    | Email delivery (§6)                                   |
+| `RESEND_FROM`                   | Optional    | Verified sender in Resend                             |
+| `UPSTASH_REDIS_REST_URL`        | Optional    | Multi-instance rate limiting (§7)                     |
+| `UPSTASH_REDIS_REST_TOKEN`      | Optional    | Paired with Upstash URL                               |
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED` | Optional    | Contact page map iframe URL                           |
+| `NEXT_PUBLIC_CLOUDINARY_*`      | Not used    | Leave empty — media uses Supabase Storage             |
 
 **Never** expose `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SESSION_TOKEN`, or
 `RESEND_API_KEY` to the browser (no `NEXT_PUBLIC_` prefix).
@@ -286,13 +286,13 @@ GitHub Actions workflow is in `.github/workflows/ci.yml` (lint, typecheck, forma
 
 ## 11. Content & admin workflow
 
-| Task | Where |
-| ---- | ----- |
-| Edit services, projects, blog, FAQs, testimonials | `/admin` → relevant section |
-| Upload photos/videos | `/admin/media` or image fields in content editors |
-| View/export leads | `/admin/leads` |
-| Company phone, email, social links | **Admin → Settings** (or defaults in `src/lib/site.ts`) |
-| Check integration status | `/admin/settings` |
+| Task                                              | Where                                                   |
+| ------------------------------------------------- | ------------------------------------------------------- |
+| Edit services, projects, blog, FAQs, testimonials | `/admin` → relevant section                             |
+| Upload photos/videos                              | `/admin/media` or image fields in content editors       |
+| View/export leads                                 | `/admin/leads`                                          |
+| Company phone, email, social links                | **Admin → Settings** (or defaults in `src/lib/site.ts`) |
+| Check integration status                          | `/admin/settings`                                       |
 
 After CMS edits, public pages refresh within ~60 seconds (ISR) or immediately
 (on-demand revalidation when saving via the admin API).
@@ -304,11 +304,11 @@ the site publicly.
 
 ## 12. Ongoing maintenance
 
-| Frequency | Action |
-| --------- | ------ |
-| Weekly | Review new leads in admin; respond within 24h |
-| Monthly | Check Supabase storage usage; review GA traffic |
-| Quarterly | Rotate admin password; review `npm audit`; update dependencies |
+| Frequency | Action                                                                |
+| --------- | --------------------------------------------------------------------- |
+| Weekly    | Review new leads in admin; respond within 24h                         |
+| Monthly   | Check Supabase storage usage; review GA traffic                       |
+| Quarterly | Rotate admin password; review `npm audit`; update dependencies        |
 | As needed | `npm run build` locally before major releases; run `npm run test:e2e` |
 
 ### Useful commands
@@ -332,14 +332,14 @@ npm run test:e2e     # Playwright smoke tests
 
 ## 13. Quick reference — important URLs
 
-| Resource | URL |
-| -------- | --- |
-| Local site | http://localhost:3000 |
-| Local admin | http://localhost:3000/admin |
-| Supabase dashboard | https://supabase.com/dashboard/project/xyolxuomcvewqqsmldnd |
-| Google Analytics | https://analytics.google.com |
-| Google Search Console | https://search.google.com/search-console |
-| Vercel | https://vercel.com/dashboard |
+| Resource              | URL                                                         |
+| --------------------- | ----------------------------------------------------------- |
+| Local site            | http://localhost:3000                                       |
+| Local admin           | http://localhost:3000/admin                                 |
+| Supabase dashboard    | https://supabase.com/dashboard/project/xyolxuomcvewqqsmldnd |
+| Google Analytics      | https://analytics.google.com                                |
+| Google Search Console | https://search.google.com/search-console                    |
+| Vercel                | https://vercel.com/dashboard                                |
 
 ---
 
@@ -360,4 +360,4 @@ npm run test:e2e     # Playwright smoke tests
 
 ---
 
-*For day-to-day development setup, see [README.md](./README.md).*
+_For day-to-day development setup, see [README.md](./README.md)._

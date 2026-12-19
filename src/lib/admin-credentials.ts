@@ -162,7 +162,8 @@ export async function changeAdminPassword(
   if (!createAdminClient()) {
     return {
       ok: false,
-      error: "Supabase is required to change the password from the dashboard. Connect Supabase first.",
+      error:
+        "Supabase is required to change the password from the dashboard. Connect Supabase first.",
     };
   }
 
@@ -176,7 +177,10 @@ export async function changeAdminPassword(
   }
 
   if (await validateAdminPassword(newPassword)) {
-    return { ok: false, error: "New password must be different from the current password." };
+    return {
+      ok: false,
+      error: "New password must be different from the current password.",
+    };
   }
 
   const hash = await hashPassword(newPassword);

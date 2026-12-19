@@ -1,9 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  SESSION_COOKIE,
-  SESSION_TTL_MS,
-  createSessionToken,
-} from "@/lib/admin-auth";
+import { SESSION_COOKIE, SESSION_TTL_MS, createSessionToken } from "@/lib/admin-auth";
 import { validateAdminPassword } from "@/lib/admin-credentials";
 import { rateLimit } from "@/lib/rate-limit";
 import { adminLoginSchema, parseJsonBody } from "@/lib/validation";
@@ -19,7 +15,10 @@ export async function POST(request: Request) {
   if (!limit.ok) {
     return NextResponse.json(
       { error: "Too many login attempts. Please try again later." },
-      { status: 429, headers: { "Retry-After": String(Math.ceil(limit.retryAfterMs / 1000)) } }
+      {
+        status: 429,
+        headers: { "Retry-After": String(Math.ceil(limit.retryAfterMs / 1000)) },
+      }
     );
   }
 

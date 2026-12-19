@@ -14,7 +14,9 @@ function mergeSettings(partial: Record<string, unknown>): SiteConfig {
     description: String(partial.description ?? base.description),
     url: DEFAULT_SITE.url,
     email: String(partial.email ?? base.email),
-    phones: Array.isArray(partial.phones) ? (partial.phones as string[]) : [...base.phones],
+    phones: Array.isArray(partial.phones)
+      ? (partial.phones as string[])
+      : [...base.phones],
     phoneIntl: Array.isArray(partial.phoneIntl)
       ? (partial.phoneIntl as string[])
       : [...base.phoneIntl],
@@ -25,13 +27,16 @@ function mergeSettings(partial: Record<string, unknown>): SiteConfig {
       : [...base.hours],
     socials: {
       facebook: String(
-        (partial.socials as SiteConfig["socials"] | undefined)?.facebook ?? base.socials.facebook
+        (partial.socials as SiteConfig["socials"] | undefined)?.facebook ??
+          base.socials.facebook
       ),
       linkedin: String(
-        (partial.socials as SiteConfig["socials"] | undefined)?.linkedin ?? base.socials.linkedin
+        (partial.socials as SiteConfig["socials"] | undefined)?.linkedin ??
+          base.socials.linkedin
       ),
       youtube: String(
-        (partial.socials as SiteConfig["socials"] | undefined)?.youtube ?? base.socials.youtube
+        (partial.socials as SiteConfig["socials"] | undefined)?.youtube ??
+          base.socials.youtube
       ),
     },
   };

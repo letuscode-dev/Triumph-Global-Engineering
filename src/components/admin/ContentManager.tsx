@@ -155,7 +155,9 @@ export function ContentManager({
       </div>
 
       {error && (
-        <p className="mb-4 rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-700">{error}</p>
+        <p className="mb-4 rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-700">
+          {error}
+        </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

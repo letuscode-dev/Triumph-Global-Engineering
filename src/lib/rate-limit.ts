@@ -117,7 +117,9 @@ export async function rateLimit(
       if (options?.failClosed) {
         // Do not reveal infrastructure state to an unauthenticated requester,
         // but leave a clear diagnostic in Vercel runtime logs for the owner.
-        console.error("[rate-limit] Upstash unavailable; applying fail-closed protection.");
+        console.error(
+          "[rate-limit] Upstash unavailable; applying fail-closed protection."
+        );
         return blocked(windowMs);
       }
       return inMemory(key, limit, windowMs);

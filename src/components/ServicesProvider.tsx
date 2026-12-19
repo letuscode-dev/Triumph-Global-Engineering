@@ -12,9 +12,7 @@ export function ServicesProvider({
   services: Service[];
   children: React.ReactNode;
 }) {
-  return (
-    <ServicesContext.Provider value={services}>{children}</ServicesContext.Provider>
-  );
+  return <ServicesContext.Provider value={services}>{children}</ServicesContext.Provider>;
 }
 
 export function useServices(): Service[] {

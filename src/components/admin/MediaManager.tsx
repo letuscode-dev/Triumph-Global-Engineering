@@ -35,9 +35,7 @@ export function MediaManager({ initialItems }: { initialItems: MediaItem[] }) {
   async function handleFiles(files: FileList | File[]) {
     setError("");
     if (!isUploadConfigured) {
-      setError(
-        "Uploads are not configured. Connect Supabase to enable media uploads."
-      );
+      setError("Uploads are not configured. Connect Supabase to enable media uploads.");
       return;
     }
     const arr = Array.from(files);

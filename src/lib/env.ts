@@ -9,11 +9,10 @@ export function validateProductionEnv(): void {
   if (!process.env.ADMIN_SESSION_TOKEN?.trim()) {
     missing.push("ADMIN_SESSION_TOKEN");
   }
-  if (
-    !process.env.NEXT_PUBLIC_SITE_URL?.trim() &&
-    !process.env.VERCEL_URL?.trim()
-  ) {
-    missing.push("NEXT_PUBLIC_SITE_URL (optional on Vercel — uses *.vercel.app until you add a domain)");
+  if (!process.env.NEXT_PUBLIC_SITE_URL?.trim() && !process.env.VERCEL_URL?.trim()) {
+    missing.push(
+      "NEXT_PUBLIC_SITE_URL (optional on Vercel — uses *.vercel.app until you add a domain)"
+    );
   }
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()) {
     missing.push("NEXT_PUBLIC_SUPABASE_URL");
@@ -28,7 +27,7 @@ export function validateProductionEnv(): void {
   const password = process.env.ADMIN_PASSWORD?.trim();
   const supabaseAdminReady = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
   );
 
   if (!password || password === "triumph-admin") {

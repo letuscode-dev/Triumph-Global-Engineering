@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
-import { getLatestContentModified, getServices, getPosts, getProjects } from "@/lib/repository";
+import {
+  getLatestContentModified,
+  getServices,
+  getPosts,
+  getProjects,
+} from "@/lib/repository";
 
 // The sitemap reads CMS data from Supabase. Generate it on request so a slow
 // database response cannot make the production build fail.

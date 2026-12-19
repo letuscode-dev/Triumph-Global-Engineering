@@ -58,18 +58,18 @@ Open <http://localhost:3000>. The admin dashboard is at
 All variables are optional — the site works with demo data without them. See
 `.env.example` for the full list. The important ones:
 
-| Variable                                                                     | Purpose                                                  |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                                                       | Canonical site URL (for SEO / sitemap)                   |
-| `ADMIN_PASSWORD`                                                             | Admin dashboard password (**change this!**)              |
-| `ADMIN_SESSION_TOKEN`                                                        | Random secret used to HMAC-sign the admin session cookie |
-| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`                 | Supabase project                                         |
-| `SUPABASE_SERVICE_ROLE_KEY`                                                  | Server-side Supabase key (keep secret)                   |
-| `RESEND_API_KEY` / `RESEND_FROM`                                             | Email delivery of leads via Resend                       |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`                        | Optional Redis-backed rate limiting (multi-instance)     |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER`                                                | WhatsApp number (international format)                   |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID`                                              | Google Analytics 4 (loads only after cookie consent)     |
-| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED`                                              | Google Maps embed URL for the contact page               |
+| Variable                                                     | Purpose                                                  |
+| ------------------------------------------------------------ | -------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                       | Canonical site URL (for SEO / sitemap)                   |
+| `ADMIN_PASSWORD`                                             | Admin dashboard password (**change this!**)              |
+| `ADMIN_SESSION_TOKEN`                                        | Random secret used to HMAC-sign the admin session cookie |
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project                                         |
+| `SUPABASE_SERVICE_ROLE_KEY`                                  | Server-side Supabase key (keep secret)                   |
+| `RESEND_API_KEY` / `RESEND_FROM`                             | Email delivery of leads via Resend                       |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`        | Optional Redis-backed rate limiting (multi-instance)     |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`                                | WhatsApp number (international format)                   |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`                              | Google Analytics 4 (loads only after cookie consent)     |
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED`                              | Google Maps embed URL for the contact page               |
 
 ### Security & persistence notes
 
@@ -155,7 +155,7 @@ Zimbabwe · Water Solutions Zimbabwe · Engineering Services Zimbabwe.
 | `npm run lint`                            | Lint the project                                     |
 | `npm run typecheck`                       | Type-check with the TypeScript compiler              |
 | `npm run format` / `npm run format:check` | Format (write/check) with Prettier                   |
-| `npm run test:unit`                     | Run Vitest unit tests                                |
+| `npm run test:unit`                       | Run Vitest unit tests                                |
 | `npm run test:e2e`                        | Run Playwright smoke tests (builds + starts the app) |
 
 ---
