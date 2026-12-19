@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { getLatestContentModified, getServices, getPosts, getProjects } from "@/lib/repository";
 
+// The sitemap reads CMS data from Supabase. Generate it on request so a slow
+// database response cannot make the production build fail.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, posts, projects, contentModified] = await Promise.all([
     getServices(),
