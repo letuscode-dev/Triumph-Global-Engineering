@@ -86,7 +86,3 @@ export async function saveSiteSettings(
   g.__tgeSiteSettings = mergeSettings(payload);
   return { ok: true };
 }
-
-export function isUpstashConfigured(): boolean {
-  return Boolean(process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN);
-}

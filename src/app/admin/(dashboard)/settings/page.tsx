@@ -7,13 +7,26 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { isUploadConfigured } from "@/lib/upload";
 import { hasCustomAdminPassword } from "@/lib/admin-credentials";
 import { getLeadNotifyEmail, getResendFrom, isResendConfigured } from "@/lib/email";
-import { getSiteSettings, isUpstashConfigured } from "@/lib/site-settings";
+import { getSiteSettings } from "@/lib/site-settings";
+import { getRateLimitHealth } from "@/lib/rate-limit";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { ChangePasswordForm } from "@/components/admin/ChangePasswordForm";
 import { EmailSettingsPanel } from "@/components/admin/EmailSettingsPanel";
 import { SiteSettingsForm } from "@/components/admin/SiteSettingsForm";
 
-function StatusRow({ label, ok, hint }: { label: string; ok: boolean; hint: string }) {
+export const dynamic = "force-dynamic";
+
+function StatusRow({
+  label,
+  ok,
+  hint,
+  unavailableLabel = "Not set",
+}: {
+  label: string;
+  ok: boolean;
+  hint: string;
+  unavailableLabel?: string;
+}) {
   return (
     <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-100 p-4">
       <div>
@@ -26,7 +39,7 @@ function StatusRow({ label, ok, hint }: { label: string; ok: boolean; hint: stri
         </span>
       ) : (
         <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-400">
-          <XCircle className="h-4.5 w-4.5" /> Not set
+          <XCircle className="h-4.5 w-4.5" /> {unavailableLabel}
         </span>
       )}
     </div>
@@ -39,7 +52,7 @@ export default async function SettingsPage() {
   const customPassword = await hasCustomAdminPassword();
   const site = await getSiteSettings();
   const sessionTokenSet = Boolean(process.env.ADMIN_SESSION_TOKEN?.trim());
-  const upstashSet = isUpstashConfigured();
+  const upstashHealth = await getRateLimitHealth();
 
   return (
     <div>
@@ -93,12 +106,15 @@ export default async function SettingsPage() {
           />
           <StatusRow
             label="Rate limiting (Upstash)"
-            ok={upstashSet}
+            ok={upstashHealth.healthy}
             hint={
-              upstashSet
+              upstashHealth.healthy
                 ? "Distributed rate limits for leads and login"
-                : "Recommended on Vercel — see PRODUCTION.md §7"
+                : upstashHealth.configured
+                  ? "Configured but unreachable — admin logins remain protected until it recovers"
+                  : "Recommended on Vercel — see PRODUCTION.md §7"
             }
+            unavailableLabel={upstashHealth.configured ? "Unavailable" : "Not set"}
           />
         </div>
 

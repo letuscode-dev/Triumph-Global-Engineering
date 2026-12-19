@@ -15,9 +15,15 @@ export type RateLimitOptions = {
   failClosed?: boolean;
 };
 
+export type RateLimitHealth = {
+  configured: boolean;
+  healthy: boolean;
+};
+
 const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL;
 const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
 const upstashEnabled = Boolean(UPSTASH_URL && UPSTASH_TOKEN);
+const UPSTASH_TIMEOUT_MS = 5_000;
 
 const g = globalThis as unknown as { __tgeHits?: Map<string, number[]> };
 function store() {
@@ -42,6 +48,32 @@ function blocked(windowMs: number): RateLimitResult {
   return { ok: false, remaining: 0, retryAfterMs: windowMs };
 }
 
+function upstashHeaders() {
+  return {
+    Authorization: `Bearer ${UPSTASH_TOKEN}`,
+    "Content-Type": "application/json",
+  };
+}
+
+/** Checks the configured Upstash Redis connection without changing any data. */
+export async function getRateLimitHealth(): Promise<RateLimitHealth> {
+  if (!upstashEnabled) return { configured: false, healthy: false };
+
+  try {
+    const res = await fetch(`${UPSTASH_URL}/ping`, {
+      headers: { Authorization: `Bearer ${UPSTASH_TOKEN}` },
+      cache: "no-store",
+      signal: AbortSignal.timeout(UPSTASH_TIMEOUT_MS),
+    });
+    if (!res.ok) return { configured: true, healthy: false };
+
+    const data = (await res.json()) as { result?: string };
+    return { configured: true, healthy: data.result === "PONG" };
+  } catch {
+    return { configured: true, healthy: false };
+  }
+}
+
 // Upstash fixed-window counter: INCR then EXPIRE on first hit.
 async function upstash(
   key: string,
@@ -52,16 +84,14 @@ async function upstash(
   const redisKey = `rl:${key}`;
   const res = await fetch(`${UPSTASH_URL}/pipeline`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${UPSTASH_TOKEN}`,
-      "Content-Type": "application/json",
-    },
+    headers: upstashHeaders(),
     body: JSON.stringify([
       ["INCR", redisKey],
       ["EXPIRE", redisKey, String(windowSec), "NX"],
       ["PTTL", redisKey],
     ]),
     cache: "no-store",
+    signal: AbortSignal.timeout(UPSTASH_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Upstash error ${res.status}`);
   const data = (await res.json()) as Array<{ result: number }>;
@@ -84,7 +114,12 @@ export async function rateLimit(
     try {
       return await upstash(key, limit, windowMs);
     } catch {
-      if (options?.failClosed) return blocked(windowMs);
+      if (options?.failClosed) {
+        // Do not reveal infrastructure state to an unauthenticated requester,
+        // but leave a clear diagnostic in Vercel runtime logs for the owner.
+        console.error("[rate-limit] Upstash unavailable; applying fail-closed protection.");
+        return blocked(windowMs);
+      }
       return inMemory(key, limit, windowMs);
     }
   }

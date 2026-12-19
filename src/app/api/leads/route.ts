@@ -6,18 +6,20 @@ import { leadInputSchema, parseJsonBody } from "@/lib/validation";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json().catch(() => ({}));
+    const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+
+    // Honeypot: bots fill hidden fields. Discard before validating the rest of
+    // their payload so they cannot use validation responses to tune spam.
+    if (body.website || body.company_url) {
+      return NextResponse.json({ ok: true });
+    }
+
     const parsed = parseJsonBody(leadInputSchema, body);
     if (!parsed.ok) {
       return NextResponse.json({ error: parsed.error }, { status: 400 });
     }
 
     const data = parsed.data;
-
-    // Honeypot: bots fill hidden fields. Pretend success and drop silently.
-    if (data.website || data.company_url) {
-      return NextResponse.json({ ok: true });
-    }
 
     const ip =
       request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||

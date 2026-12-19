@@ -1,9 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { KeyRound, Loader2 } from "lucide-react";
 
 export function ChangePasswordForm() {
+  const router = useRouter();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -34,7 +36,8 @@ export function ChangePasswordForm() {
       setConfirmPassword("");
       if (data.reauth) {
         setTimeout(() => {
-          window.location.href = "/admin/login";
+          router.push("/admin/login");
+          router.refresh();
         }, 1200);
       }
     } catch {
